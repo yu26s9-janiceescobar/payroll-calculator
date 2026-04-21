@@ -5,16 +5,17 @@ public class Employee {
     private String name;
     private double hoursWorked;
     private double payRate;
-
+    private double grossPay;
     public Employee(int employeeId, String name, double hoursWorked, double payRate) {
         this.employeeId = employeeId;
         this.name = name;
         this.hoursWorked = hoursWorked;
         this.payRate = payRate;
+        this.grossPay = getGrossPay();
     }
 
     public int getEmployeeId() {
-        return this.employeeId;
+        return employeeId;
     }
 
     public void setEmployeeId(int employeeId) {
@@ -22,7 +23,7 @@ public class Employee {
     }
 
     public String getName() {
-        return this.name;
+        return name;
     }
 
     public void setName(String name) {
@@ -30,7 +31,7 @@ public class Employee {
     }
 
     public double getHoursWorked() {
-        return this.hoursWorked;
+        return hoursWorked;
     }
 
     public void setHoursWorked(double hoursWorked) {
@@ -38,7 +39,7 @@ public class Employee {
     }
 
     public double getPayRate() {
-        return this.payRate;
+        return payRate;
     }
 
     public void setPayRate(double payRate) {
@@ -46,7 +47,6 @@ public class Employee {
     }
 
     public double getGrossPay() {
-        double grossPay;
         if (hoursWorked > 40) {
             grossPay = 40 * payRate;
             grossPay += (hoursWorked - 40) * (payRate * 1.5);
@@ -54,6 +54,10 @@ public class Employee {
         } else {
             return hoursWorked * payRate;
         }
+    }
+    @Override
+    public String toString(){
+        return String.format("%d|%s|%.2f", employeeId, name, grossPay);
     }
 
 }
